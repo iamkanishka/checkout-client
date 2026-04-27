@@ -1,5 +1,5 @@
 /**
- * @module checkout-sdk
+ * @module checkout-client
  *
  * Production-grade TypeScript client for the Checkout.com API.
  * All 168 endpoints. OAuth 2.0. Full-jitter retry. Idempotency.
@@ -7,7 +7,7 @@
  *
  * @example
  * ```ts
- * import { CheckoutClient } from "checkout-sdk";
+ * import { CheckoutClient } from "checkout-client";
  *
  * const client = new CheckoutClient({
  *   prefix:          process.env.CHECKOUT_PREFIX!,

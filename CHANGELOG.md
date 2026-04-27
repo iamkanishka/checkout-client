@@ -27,7 +27,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - AWS PrivateLink: `privateLink: true` → `https://pl-{prefix}.api.checkout.com`
 - Dual-module build: ESM (`dist/esm/`) + CommonJS (`dist/cjs/`)
 - Full TypeScript declaration files (`dist/types/`)
-- Deep import paths: `checkout-sdk/payments`, `/vault`, `/disputes`,
+- Deep import paths: `checkout-client/payments`, `/vault`, `/disputes`,
   `/issuing`, `/webhook`, `/errors`
 - Zero runtime dependencies
 

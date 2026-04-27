@@ -1,7 +1,7 @@
 /**
  * @file examples/payment.ts
  *
- * Demonstrates a complete payment lifecycle using checkout-sdk.
+ * Demonstrates a complete payment lifecycle using checkout-client.
  *
  * Run:
  *   CHECKOUT_PREFIX=abcd1234 \

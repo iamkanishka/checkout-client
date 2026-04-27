@@ -34,7 +34,7 @@ export interface WebhookEvent {
  *
  * @example
  * ```ts
- * import { verifyWebhook, InvalidWebhookSignatureError } from "checkout-sdk/webhook";
+ * import { verifyWebhook, InvalidWebhookSignatureError } from "checkout-client/webhook";
  *
  * app.post("/webhooks/checkout", (req, res) => {
  *   try {

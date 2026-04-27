@@ -1,5 +1,5 @@
 {
-  "name": "checkout-sdk",
+  "name": "checkout-client",
   "type": "module",
   "version": "1.0.0",
   "description": "Unofficial Production-grade TypeScript client for the Checkout.com API — all 168 endpoints, OAuth 2.0, retry, idempotency, webhook verification, zero runtime dependencies.",

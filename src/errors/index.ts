@@ -16,7 +16,7 @@ interface ErrorBody {
  * Thrown whenever the Checkout.com API returns a non-2xx HTTP status.
  *
  * ```ts
- * import { CheckoutError } from "checkout-sdk/errors";
+ * import { CheckoutError } from "checkout-client/errors";
  *
  * try {
  *   await client.payments.request({ ... });

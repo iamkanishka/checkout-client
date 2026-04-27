@@ -1,6 +1,6 @@
-# checkout-sdk
+# checkout-client
 
-[![npm](https://img.shields.io/npm/v/checkout-sdk)](https://www.npmjs.com/package/checkout-sdk)
+[![npm](https://img.shields.io/npm/v/checkout-client)](https://www.npmjs.com/package/checkout-client)
 [![CI](https://github.com/your-org/checkout/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/checkout/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -17,7 +17,7 @@ All 168 endpoints · OAuth 2.0 · Full-jitter retry · Idempotency · Webhook ve
 | **100% API coverage**         | All 168 endpoints, 43 typed service namespaces                                    |
 | **Zero runtime dependencies** | Only Node.js built-ins (`node:crypto`, `node:http`)                               |
 | **Dual-module**               | ESM + CommonJS, full TypeScript declarations                                      |
-| **Deep imports**              | `checkout-sdk/payments`, `/vault`, `/disputes`, `/issuing`, `/webhook`, `/errors` |
+| **Deep imports**              | `checkout-client/payments`, `/vault`, `/disputes`, `/issuing`, `/webhook`, `/errors` |
 | **OAuth 2.0**                 | Singleflight token fetch, in-memory cache, proactive refresh 90s before expiry    |
 | **Idempotency**               | UUID v4 auto-injected on all eligible endpoints; override per-request             |
 | **Full-jitter retry**         | Exponential backoff on 429 + 5xx; configurable attempts and delays                |
@@ -39,7 +39,7 @@ Node.js ≥ 18 (uses native `fetch` and `crypto.randomUUID`).
 ## Installation
 
 ```bash
-npm install checkout-sdk
+npm install checkout-client
 ```
 
 ---
@@ -47,7 +47,7 @@ npm install checkout-sdk
 ## Quick start
 
 ```ts
-import { CheckoutClient } from "checkout-sdk";
+import { CheckoutClient } from "checkout-client";
 
 const client = new CheckoutClient({
   prefix: process.env.CHECKOUT_PREFIX!, // first 8 chars of client_id
@@ -99,7 +99,7 @@ new CheckoutClient({ prefix: "vkuhvk4v", secretKey: "sk_..." });
 ## Configuration
 
 ```ts
-import type { CheckoutConfig } from "checkout-sdk";
+import type { CheckoutConfig } from "checkout-client";
 
 const config: CheckoutConfig = {
   prefix: "vkuhvk4v", // required
@@ -129,8 +129,8 @@ const config: CheckoutConfig = {
 ## Error handling
 
 ```ts
-import { CheckoutError } from "checkout-sdk";
-// or: import { CheckoutError } from "checkout-sdk/errors";
+import { CheckoutError } from "checkout-client";
+// or: import { CheckoutError } from "checkout-client/errors";
 
 try {
   await client.payments.request({ currency: "GBP" });
@@ -224,7 +224,7 @@ new CheckoutClient({ prefix: "vkuhvk4v", privateLink: true });
 import {
   verifyWebhook,
   InvalidWebhookSignatureError,
-} from "checkout-sdk/webhook";
+} from "checkout-client/webhook";
 
 app.post("/webhooks/checkout", express.raw({ type: "*/*" }), (req, res) => {
   try {
@@ -248,7 +248,7 @@ app.post("/webhooks/checkout", express.raw({ type: "*/*" }), (req, res) => {
 Or import directly from the root:
 
 ```ts
-import { verifyWebhook, InvalidWebhookSignatureError } from "checkout-sdk";
+import { verifyWebhook, InvalidWebhookSignatureError } from "checkout-client";
 ```
 
 ---
@@ -257,7 +257,7 @@ import { verifyWebhook, InvalidWebhookSignatureError } from "checkout-sdk";
 
 ```ts
 // Inject a custom fetch for testing
-import { CheckoutClient } from "checkout-sdk";
+import { CheckoutClient } from "checkout-client";
 
 const client = new CheckoutClient({
   prefix: "testpfx1",
@@ -276,12 +276,12 @@ const client = new CheckoutClient({
 Each sub-module is independently importable with full tree-shaking support:
 
 ```ts
-import type { PaymentRequest, PaymentResponse } from "checkout-sdk/payments";
-import type { FXRatesResponse } from "checkout-sdk/vault";
-import type { Dispute } from "checkout-sdk/disputes";
-import type { CardResponse } from "checkout-sdk/issuing";
-import { verifyWebhook } from "checkout-sdk/webhook";
-import { CheckoutError } from "checkout-sdk/errors";
+import type { PaymentRequest, PaymentResponse } from "checkout-client/payments";
+import type { FXRatesResponse } from "checkout-client/vault";
+import type { Dispute } from "checkout-client/disputes";
+import type { CardResponse } from "checkout-client/issuing";
+import { verifyWebhook } from "checkout-client/webhook";
+import { CheckoutError } from "checkout-client/errors";
 ```
 
 ---

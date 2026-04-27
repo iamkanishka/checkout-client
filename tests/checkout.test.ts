@@ -1,5 +1,5 @@
 /**
- * Test suite for checkout-sdk
+ * Test suite for checkout-client
  *
  * All tests use a mock `fetch` — no live API calls.
  */
