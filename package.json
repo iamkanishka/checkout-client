@@ -17,8 +17,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/checkout.git"
+    "url": "git+https://github.com/iamkanishka/checkout-client.git"
   },
+  "homepage": "https://github.com/iamkanishka/checkout-client#readme",
+  "bugs": {
+    "url": "https://github.com/iamkanishka/checkout-client/issues"
+  },
+  "funding": "https://github.com/sponsors/iamkanishka",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
