@@ -151,7 +151,7 @@ export class PaymentsService {
   incrementAuthorization(
     paymentId: string,
     body: IncrementAuthRequest,
-    opts?: RequestOptions,
+    opts?: RequestOptions
   ): Promise<ActionResponse> {
     return this.http.post<ActionResponse>(`/payments/${paymentId}/authorizations`, body, opts);
   }
@@ -162,17 +162,29 @@ export class PaymentsService {
   }
 
   /** Captures an authorized payment. Omit `body.amount` for a full capture. */
-  capture(paymentId: string, body: CaptureRequest = {}, opts?: RequestOptions): Promise<ActionResponse> {
+  capture(
+    paymentId: string,
+    body: CaptureRequest = {},
+    opts?: RequestOptions
+  ): Promise<ActionResponse> {
     return this.http.post<ActionResponse>(`/payments/${paymentId}/captures`, body, opts);
   }
 
   /** Refunds a captured payment. Omit `body.amount` for a full refund. */
-  refund(paymentId: string, body: RefundRequest = {}, opts?: RequestOptions): Promise<ActionResponse> {
+  refund(
+    paymentId: string,
+    body: RefundRequest = {},
+    opts?: RequestOptions
+  ): Promise<ActionResponse> {
     return this.http.post<ActionResponse>(`/payments/${paymentId}/refunds`, body, opts);
   }
 
   /** Reverses a payment. */
-  reverse(paymentId: string, body: ReverseRequest = {}, opts?: RequestOptions): Promise<ActionResponse> {
+  reverse(
+    paymentId: string,
+    body: ReverseRequest = {},
+    opts?: RequestOptions
+  ): Promise<ActionResponse> {
     return this.http.post<ActionResponse>(`/payments/${paymentId}/reversals`, body, opts);
   }
 
@@ -213,7 +225,11 @@ export class FlowService {
     return this.http.post<FlowSessionResponse>("/payment-sessions", body, opts);
   }
 
-  submitSession(sessionId: string, body: unknown, opts?: RequestOptions): Promise<FlowSessionResponse> {
+  submitSession(
+    sessionId: string,
+    body: unknown,
+    opts?: RequestOptions
+  ): Promise<FlowSessionResponse> {
     return this.http.post<FlowSessionResponse>(`/payment-sessions/${sessionId}/submit`, body, opts);
   }
 

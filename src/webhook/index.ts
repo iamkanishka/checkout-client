@@ -57,7 +57,7 @@ export function verifyWebhook(
   /** Raw request body as a `Buffer` or `string`. */
   body: Buffer | string,
   /** Signing key configured on the Workflows webhook action. */
-  signingKey: string,
+  signingKey: string
 ): WebhookEvent {
   const sig = Array.isArray(signature) ? signature[0] : signature;
   if (!sig) throw new InvalidWebhookSignatureError();
@@ -66,10 +66,7 @@ export function verifyWebhook(
   const mac = createHmac("sha256", signingKey).update(rawBody).digest();
   const expected = Buffer.from(sig, "hex");
 
-  if (
-    mac.length !== expected.length ||
-    !timingSafeEqual(mac, expected)
-  ) {
+  if (mac.length !== expected.length || !timingSafeEqual(mac, expected)) {
     throw new InvalidWebhookSignatureError();
   }
 

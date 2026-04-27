@@ -43,7 +43,7 @@ class TokenCache {
     private readonly keyId: string,
     private readonly keySecret: string,
     private readonly tokenUrl: string,
-    private readonly fetchFn: FetchFn,
+    private readonly fetchFn: FetchFn
   ) {}
 
   async get(signal?: AbortSignal): Promise<string> {
@@ -81,9 +81,7 @@ class TokenCache {
 
     const text = await resp.text();
     if (!resp.ok) {
-      throw new Error(
-        `checkout/auth: token server returned HTTP ${resp.status}: ${text}`,
-      );
+      throw new Error(`checkout/auth: token server returned HTTP ${resp.status}: ${text}`);
     }
 
     interface TokenResponse {
@@ -111,12 +109,7 @@ export class HttpClient {
   private readonly cfg: Required<
     Pick<
       CheckoutConfig,
-      | "prefix"
-      | "environment"
-      | "privateLink"
-      | "idempotencyKeyPrefix"
-      | "timeoutMs"
-      | "userAgent"
+      "prefix" | "environment" | "privateLink" | "idempotencyKeyPrefix" | "timeoutMs" | "userAgent"
     >
   > & {
     retry: Required<NonNullable<CheckoutConfig["retry"]>>;
@@ -131,9 +124,7 @@ export class HttpClient {
 
   constructor(config: CheckoutConfig) {
     if (!config.prefix) {
-      throw new TypeError(
-        "checkout: config.prefix is required (first 8 chars of your client_id)",
-      );
+      throw new TypeError("checkout: config.prefix is required (first 8 chars of your client_id)");
     }
 
     this.cfg = {
@@ -157,12 +148,7 @@ export class HttpClient {
 
     this.tokenCache =
       config.accessKeyId && config.accessKeySecret
-        ? new TokenCache(
-            config.accessKeyId,
-            config.accessKeySecret,
-            this.authUrl(),
-            this.cfg.fetch,
-          )
+        ? new TokenCache(config.accessKeyId, config.accessKeySecret, this.authUrl(), this.cfg.fetch)
         : null;
   }
 
@@ -171,17 +157,13 @@ export class HttpClient {
   apiUrl(): string {
     const prefix = this.cfg.privateLink ? "pl-" : "";
     const domain =
-      this.cfg.environment === "sandbox"
-        ? ".api.sandbox.checkout.com"
-        : ".api.checkout.com";
+      this.cfg.environment === "sandbox" ? ".api.sandbox.checkout.com" : ".api.checkout.com";
     return `https://${prefix}${this.cfg.prefix}${domain}`;
   }
 
   authUrl(): string {
     const domain =
-      this.cfg.environment === "sandbox"
-        ? ".access.sandbox.checkout.com"
-        : ".access.checkout.com";
+      this.cfg.environment === "sandbox" ? ".access.sandbox.checkout.com" : ".access.checkout.com";
     return `https://${this.cfg.prefix}${domain}/connect/token`;
   }
 
@@ -208,9 +190,7 @@ export class HttpClient {
   }
 
   /** Expose buildQuery for service classes that construct query strings. */
-  buildQuery(
-    params: Readonly<Record<string, string | number | boolean | undefined>>,
-  ): string {
+  buildQuery(params: Readonly<Record<string, string | number | boolean | undefined>>): string {
     return buildQuery(params);
   }
 
@@ -220,7 +200,7 @@ export class HttpClient {
     method: string,
     path: string,
     body: unknown,
-    opts?: RequestOptions,
+    opts?: RequestOptions
   ): Promise<T> {
     const idempKey =
       opts?.idempotencyKey ??
@@ -264,7 +244,7 @@ export class HttpClient {
     path: string,
     body: unknown,
     idempKey: string | undefined,
-    signal: AbortSignal | undefined,
+    signal: AbortSignal | undefined
   ): Promise<T> {
     const url = `${this.apiUrl()}${path}`;
 
@@ -284,7 +264,7 @@ export class HttpClient {
     const timeoutController = new AbortController();
     const timeoutId = setTimeout(
       () => timeoutController.abort(new Error(`checkout: timeout after ${this.cfg.timeoutMs}ms`)),
-      this.cfg.timeoutMs,
+      this.cfg.timeoutMs
     );
 
     // Combine caller signal with our timeout signal.
@@ -325,7 +305,7 @@ export class HttpClient {
     if (this.secretKey) return this.secretKey;
     if (this.publicKey) return this.publicKey;
     throw new Error(
-      "checkout: no credentials configured — set accessKeyId+accessKeySecret, secretKey, or publicKey",
+      "checkout: no credentials configured — set accessKeyId+accessKeySecret, secretKey, or publicKey"
     );
   }
 }

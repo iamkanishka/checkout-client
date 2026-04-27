@@ -34,11 +34,7 @@ export function newUUIDv4(): string {
  * POST path prefixes that require a `Cko-Idempotency-Key`,
  * per the Checkout.com idempotency documentation.
  */
-const IDEMPOTENT_PREFIXES = [
-  "/payment-contexts",
-  "/payments",
-  "/transfers",
-] as const;
+const IDEMPOTENT_PREFIXES = ["/payment-contexts", "/payments", "/transfers"] as const;
 
 /**
  * Returns `true` when a POST to `path` requires an idempotency key.
@@ -53,7 +49,7 @@ export function requiresIdempotencyKey(method: string, path: string): boolean {
  * Builds a URL query string from a partial record, omitting undefined/empty values.
  */
 export function buildQuery(
-  params: Readonly<Record<string, string | number | boolean | undefined>>,
+  params: Readonly<Record<string, string | number | boolean | undefined>>
 ): string {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
@@ -77,11 +73,7 @@ export function buildQuery(
  * `Math.random()` is used intentionally — retry jitter does not need
  * cryptographic randomness.
  */
-export function jitterDelay(
-  attempt: number,
-  baseMs: number,
-  maxMs: number,
-): number {
+export function jitterDelay(attempt: number, baseMs: number, maxMs: number): number {
   const window = Math.min(baseMs * Math.pow(2, attempt), maxMs);
   return Math.floor(Math.random() * window);
 }

@@ -44,10 +44,48 @@ export type {
 } from "./types.js";
 
 // Sub-module re-exports (consumers can also import from the deep paths)
-export type { PaymentResponse, PaymentListResponse, PaymentAction, ActionResponse, CaptureRequest, RefundRequest, VoidRequest, ReverseRequest, IncrementAuthRequest, SearchRequest, PaymentRequest, ListPaymentsParams } from "./payments/index.js";
-export type { TransferRequest, TransferResponse, BalanceEntry, GetFXRatesParams, FXRate, FXRatesResponse, DelegatedTokenRequest, DelegatedTokenResponse, ThreeDSSessionResponse } from "./vault/index.js";
-export type { Dispute, ListDisputesParams, DisputeEvidenceRequest, Workflow, CreateWorkflowRequest } from "./disputes/index.js";
-export type { CreateCardholderRequest, CardholderResponse, CreateCardRequest, CardResponse, ControlResponse, EntityResponse, ApplicantResponse, IssuingDisputeResponse } from "./issuing/index.js";
+export type {
+  PaymentResponse,
+  PaymentListResponse,
+  PaymentAction,
+  ActionResponse,
+  CaptureRequest,
+  RefundRequest,
+  VoidRequest,
+  ReverseRequest,
+  IncrementAuthRequest,
+  SearchRequest,
+  PaymentRequest,
+  ListPaymentsParams,
+} from "./payments/index.js";
+export type {
+  TransferRequest,
+  TransferResponse,
+  BalanceEntry,
+  GetFXRatesParams,
+  FXRate,
+  FXRatesResponse,
+  DelegatedTokenRequest,
+  DelegatedTokenResponse,
+  ThreeDSSessionResponse,
+} from "./vault/index.js";
+export type {
+  Dispute,
+  ListDisputesParams,
+  DisputeEvidenceRequest,
+  Workflow,
+  CreateWorkflowRequest,
+} from "./disputes/index.js";
+export type {
+  CreateCardholderRequest,
+  CardholderResponse,
+  CreateCardRequest,
+  CardResponse,
+  ControlResponse,
+  EntityResponse,
+  ApplicantResponse,
+  IssuingDisputeResponse,
+} from "./issuing/index.js";
 
 import { HttpClient } from "./http.js";
 import type { CheckoutConfig } from "./types.js";

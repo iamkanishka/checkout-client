@@ -70,7 +70,11 @@ export class InstrumentsService {
   get(instrumentId: string, opts?: RequestOptions): Promise<InstrumentResponse> {
     return this.http.get<InstrumentResponse>(`/instruments/${instrumentId}`, opts);
   }
-  update(instrumentId: string, body: UpdateInstrumentRequest, opts?: RequestOptions): Promise<InstrumentResponse> {
+  update(
+    instrumentId: string,
+    body: UpdateInstrumentRequest,
+    opts?: RequestOptions
+  ): Promise<InstrumentResponse> {
     return this.http.patch<InstrumentResponse>(`/instruments/${instrumentId}`, body, opts);
   }
   delete(instrumentId: string, opts?: RequestOptions): Promise<void> {
@@ -103,7 +107,11 @@ export class CustomersService {
   get(customerId: string, opts?: RequestOptions): Promise<CustomerResponse> {
     return this.http.get<CustomerResponse>(`/customers/${customerId}`, opts);
   }
-  update(customerId: string, body: Partial<CreateCustomerRequest>, opts?: RequestOptions): Promise<void> {
+  update(
+    customerId: string,
+    body: Partial<CreateCustomerRequest>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.patch(`/customers/${customerId}`, body, opts);
   }
   delete(customerId: string, opts?: RequestOptions): Promise<void> {
@@ -239,7 +247,11 @@ export class NetworkTokensService {
   get(tokenId: string, opts?: RequestOptions): Promise<NetworkTokenResponse> {
     return this.http.get<NetworkTokenResponse>(`/network-tokens/${tokenId}`, opts);
   }
-  requestCryptogram(tokenId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<CryptogramResponse> {
+  requestCryptogram(
+    tokenId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<CryptogramResponse> {
     return this.http.post<CryptogramResponse>(`/network-tokens/${tokenId}/cryptogram`, body, opts);
   }
   delete(tokenId: string, opts?: RequestOptions): Promise<void> {
@@ -251,7 +263,10 @@ export class NetworkTokensService {
 
 export class AccountUpdaterService {
   constructor(private readonly http: HttpClient) {}
-  getUpdatedCredentials(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  getUpdatedCredentials(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/account-updater/card-credentials", body, opts);
   }
 }
@@ -260,13 +275,22 @@ export class AccountUpdaterService {
 
 export class ApplePayService {
   constructor(private readonly http: HttpClient) {}
-  generateCSR(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  generateCSR(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/applepay/certificates/signingrequests", body, opts);
   }
-  uploadCertificate(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  uploadCertificate(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/applepay/certificates", body, opts);
   }
-  enrollDomain(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  enrollDomain(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/applepay/domains", body, opts);
   }
 }
@@ -275,10 +299,17 @@ export class ApplePayService {
 
 export class GooglePayService {
   constructor(private readonly http: HttpClient) {}
-  enrollEntity(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  enrollEntity(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/google-pay/merchants", body, opts);
   }
-  registerDomain(entityId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  registerDomain(
+    entityId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post(`/google-pay/merchants/${entityId}/domains`, body, opts);
   }
   getRegisteredDomains(entityId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
@@ -305,13 +336,20 @@ export class ForwardService {
   getRequest(forwardId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
     return this.http.get(`/forward/${forwardId}`, opts);
   }
-  createSecret(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  createSecret(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/forward/secrets", body, opts);
   }
   listSecrets(opts?: RequestOptions): Promise<Record<string, unknown>> {
     return this.http.get("/forward/secrets", opts);
   }
-  updateSecret(secretId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<void> {
+  updateSecret(
+    secretId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.patch(`/forward/secrets/${secretId}`, body, opts);
   }
   deleteSecret(secretId: string, opts?: RequestOptions): Promise<void> {
@@ -334,7 +372,11 @@ export class ComplianceService {
   get(requestId: string, opts?: RequestOptions): Promise<ComplianceRequestRecord> {
     return this.http.get<ComplianceRequestRecord>(`/compliance/requests/${requestId}`, opts);
   }
-  respond(requestId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  respond(
+    requestId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post(`/compliance/requests/${requestId}/responses`, body, opts);
   }
 }
@@ -354,8 +396,15 @@ export interface DelegatedTokenResponse {
 
 export class AgenticCommerceService {
   constructor(private readonly http: HttpClient) {}
-  createDelegatedToken(body: DelegatedTokenRequest, opts?: RequestOptions): Promise<DelegatedTokenResponse> {
-    return this.http.post<DelegatedTokenResponse>("/agentic-commerce/delegated-payment-tokens", body, opts);
+  createDelegatedToken(
+    body: DelegatedTokenRequest,
+    opts?: RequestOptions
+  ): Promise<DelegatedTokenResponse> {
+    return this.http.post<DelegatedTokenResponse>(
+      "/agentic-commerce/delegated-payment-tokens",
+      body,
+      opts
+    );
   }
 }
 
@@ -377,13 +426,21 @@ export class SessionsService {
   get(sessionId: string, opts?: RequestOptions): Promise<ThreeDSSessionResponse> {
     return this.http.get<ThreeDSSessionResponse>(`/sessions/${sessionId}`, opts);
   }
-  update(sessionId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<ThreeDSSessionResponse> {
+  update(
+    sessionId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<ThreeDSSessionResponse> {
     return this.http.put<ThreeDSSessionResponse>(`/sessions/${sessionId}`, body, opts);
   }
   complete(sessionId: string, opts?: RequestOptions): Promise<void> {
     return this.http.post(`/sessions/${sessionId}/complete`, undefined, opts);
   }
-  update3DSMethodCompletion(sessionId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<void> {
+  update3DSMethodCompletion(
+    sessionId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.put(`/sessions/${sessionId}/3ds-method-completion`, body, opts);
   }
 }
@@ -408,7 +465,11 @@ export class ReportsService {
   get(reportId: string, opts?: RequestOptions): Promise<Report> {
     return this.http.get<Report>(`/reporting/reports/${reportId}`, opts);
   }
-  getFile(reportId: string, fileId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  getFile(
+    reportId: string,
+    fileId: string,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.get(`/reporting/reports/${reportId}/files/${fileId}`, opts);
   }
 }
@@ -426,7 +487,10 @@ export interface FinancialActionsParams {
 
 export class FinancialActionsService {
   constructor(private readonly http: HttpClient) {}
-  list(params: FinancialActionsParams = {}, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  list(
+    params: FinancialActionsParams = {},
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     const q = buildQuery(params as Record<string, string | number | undefined>);
     return this.http.get(`/reporting/statements${q}`, opts);
   }

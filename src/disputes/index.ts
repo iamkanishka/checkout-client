@@ -51,7 +51,10 @@ export interface DisputeEvidenceRequest {
 export class DisputesService {
   constructor(private readonly http: HttpClient) {}
 
-  list(params: ListDisputesParams = {}, opts?: RequestOptions): Promise<{ total_count: number; data: readonly Dispute[] }> {
+  list(
+    params: ListDisputesParams = {},
+    opts?: RequestOptions
+  ): Promise<{ total_count: number; data: readonly Dispute[] }> {
     const q = buildQuery(params as Record<string, string | number | undefined>);
     return this.http.get(`/disputes${q}`, opts);
   }
@@ -61,7 +64,11 @@ export class DisputesService {
   accept(disputeId: string, opts?: RequestOptions): Promise<void> {
     return this.http.post(`/disputes/${disputeId}/accept`, undefined, opts);
   }
-  provideEvidence(disputeId: string, body: DisputeEvidenceRequest, opts?: RequestOptions): Promise<void> {
+  provideEvidence(
+    disputeId: string,
+    body: DisputeEvidenceRequest,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.put(`/disputes/${disputeId}/evidence`, body, opts);
   }
   getEvidence(disputeId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
@@ -73,7 +80,10 @@ export class DisputesService {
   submitArbitrationEvidence(disputeId: string, opts?: RequestOptions): Promise<void> {
     return this.http.post(`/disputes/${disputeId}/evidence/arbitration/submit`, undefined, opts);
   }
-  getSubmittedArbitrationEvidence(disputeId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  getSubmittedArbitrationEvidence(
+    disputeId: string,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.get(`/disputes/${disputeId}/evidence/arbitration/submitted`, opts);
   }
   getSubmittedEvidence(disputeId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
@@ -82,7 +92,10 @@ export class DisputesService {
   getSchemeFiles(disputeId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
     return this.http.get(`/disputes/${disputeId}/schemefiles`, opts);
   }
-  uploadFile(body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  uploadFile(
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post("/files", body, opts);
   }
   getFile(fileId: string, opts?: RequestOptions): Promise<Record<string, unknown>> {
@@ -120,25 +133,47 @@ export class WorkflowsService {
   get(workflowId: string, opts?: RequestOptions): Promise<Workflow> {
     return this.http.get<Workflow>(`/workflows/${workflowId}`, opts);
   }
-  patch(workflowId: string, body: Partial<CreateWorkflowRequest>, opts?: RequestOptions): Promise<void> {
+  patch(
+    workflowId: string,
+    body: Partial<CreateWorkflowRequest>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.patch(`/workflows/${workflowId}`, body, opts);
   }
   delete(workflowId: string, opts?: RequestOptions): Promise<void> {
     return this.http.delete(`/workflows/${workflowId}`, opts);
   }
-  addAction(workflowId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  addAction(
+    workflowId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post(`/workflows/${workflowId}/actions`, body, opts);
   }
-  updateAction(workflowId: string, actionId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<void> {
+  updateAction(
+    workflowId: string,
+    actionId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.put(`/workflows/${workflowId}/actions/${actionId}`, body, opts);
   }
   removeAction(workflowId: string, actionId: string, opts?: RequestOptions): Promise<void> {
     return this.http.delete(`/workflows/${workflowId}/actions/${actionId}`, opts);
   }
-  addCondition(workflowId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<Record<string, unknown>> {
+  addCondition(
+    workflowId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<Record<string, unknown>> {
     return this.http.post(`/workflows/${workflowId}/conditions`, body, opts);
   }
-  updateCondition(workflowId: string, conditionId: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<void> {
+  updateCondition(
+    workflowId: string,
+    conditionId: string,
+    body: Record<string, unknown>,
+    opts?: RequestOptions
+  ): Promise<void> {
     return this.http.put(`/workflows/${workflowId}/conditions/${conditionId}`, body, opts);
   }
   removeCondition(workflowId: string, conditionId: string, opts?: RequestOptions): Promise<void> {
@@ -162,8 +197,16 @@ export class WorkflowsService {
   reflowByEvent(eventId: string, opts?: RequestOptions): Promise<void> {
     return this.http.post(`/workflows/events/${eventId}/reflow`, undefined, opts);
   }
-  reflowByEventAndWorkflow(eventId: string, workflowId: string, opts?: RequestOptions): Promise<void> {
-    return this.http.post(`/workflows/events/${eventId}/workflow/${workflowId}/reflow`, undefined, opts);
+  reflowByEventAndWorkflow(
+    eventId: string,
+    workflowId: string,
+    opts?: RequestOptions
+  ): Promise<void> {
+    return this.http.post(
+      `/workflows/events/${eventId}/workflow/${workflowId}/reflow`,
+      undefined,
+      opts
+    );
   }
   reflow(body: Record<string, unknown>, opts?: RequestOptions): Promise<void> {
     return this.http.post("/workflows/events/reflow", body, opts);
@@ -171,7 +214,15 @@ export class WorkflowsService {
   reflowBySubject(subjectId: string, opts?: RequestOptions): Promise<void> {
     return this.http.post(`/workflows/subjects/${subjectId}/reflow`, undefined, opts);
   }
-  reflowBySubjectAndWorkflow(subjectId: string, workflowId: string, opts?: RequestOptions): Promise<void> {
-    return this.http.post(`/workflows/subjects/${subjectId}/workflow/${workflowId}/reflow`, undefined, opts);
+  reflowBySubjectAndWorkflow(
+    subjectId: string,
+    workflowId: string,
+    opts?: RequestOptions
+  ): Promise<void> {
+    return this.http.post(
+      `/workflows/subjects/${subjectId}/workflow/${workflowId}/reflow`,
+      undefined,
+      opts
+    );
   }
 }

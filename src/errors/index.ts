@@ -55,12 +55,7 @@ export class CheckoutError extends Error {
   /** The complete, unmodified response body for debugging. */
   readonly rawBody: string;
 
-  constructor(
-    statusCode: number,
-    requestId: string,
-    idempotencyKey: string,
-    rawBody: string,
-  ) {
+  constructor(statusCode: number, requestId: string, idempotencyKey: string, rawBody: string) {
     let errorType = "";
     let errorCodes: readonly string[] = [];
     let apiMessage = "";
